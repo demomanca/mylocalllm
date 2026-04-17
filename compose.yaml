@@ -1,0 +1,19 @@
+name: llamacpp
+services:
+    llama.cpp:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                CUDA_VERSION: 13.2.0
+                UBUNTU_VERSION: 24.04
+        volumes:
+            - ./models:/models
+            - ~/.cache:/root/.cache
+            - ./models.ini:/app/models.ini
+        ports:
+            - 8080:8080
+        image: local/llama.cpp:server-cuda
+        runtime: nvidia
+        container_name: llama
+        command: --models-preset /app/models.ini --port 8080 --host 0.0.0.0
